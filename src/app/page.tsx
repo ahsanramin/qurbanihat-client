@@ -42,5 +42,6 @@ export default function Home(){
     <h2 className="text-4xl font-black">How QurbaniHat Works</h2>
     <div className="mx-auto mt-8 grid max-w-4xl gap-6 md:grid-cols-3">{[["1. Browse","Explore animals with price and weight."],["2. Book","Login and submit the booking form."],["3. Confirm","Seller confirms your Qurbani animal."]].map(([t,d])=><div key={t} className="rounded-2xl bg-white/25 p-6"><h3 className="font-black">{t}</h3><p>{d}</p></div>)}</div>
   </div></section>
+  <ExtraSections/>
   </>;
 }
