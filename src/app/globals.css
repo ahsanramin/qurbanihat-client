@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@source "../../src";
+body { background:#07130d; color:#f3f7f2; font-family: Inter, system-ui, sans-serif; }
+.glass { background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); backdrop-filter: blur(14px); }
+.gold { color:#e9c46a; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-semibold transition hover:scale-[1.03]; }
+.input { @apply w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 outline-none focus:border-emerald-400; }
