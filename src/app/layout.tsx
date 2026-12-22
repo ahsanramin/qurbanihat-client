@@ -3,7 +3,7 @@ import "animate.css";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { Footer, Navbar } from "@/components/ui";
-export const metadata: Metadata = { title: "QurbaniHat — Livestock Booking Platform", description: "Book healthy Qurbani animals across Bangladesh." };
+export const metadata: Metadata = { title: "QurbaniHat — Livestock Booking Platform", description: "Book healthy Qurbani animals across Bangladesh.", icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], shortcut: "/icon.svg", apple: "/icon.svg" } };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en"><body><Navbar/><main className="min-h-[70vh]">{children}</main><Footer/><Toaster richColors position="top-center"/></body></html>;
 }
