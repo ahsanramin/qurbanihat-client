@@ -10,7 +10,7 @@ import {
 import { signIn, signUp } from "@/lib/auth-client";
 
 const SHOWCASE = [
-  "https://i.ibb.co.com/7dXhMVFm/cow1.webp",
+  "https://i.ibb.co.com/TxfFh3Sh/cow2.jpg",
   "https://i.ibb.co.com/spzq6K1F/goat1.jpg",
   "https://i.ibb.co.com/jkg0rgD0/sheep1.webp",
   "https://i.ibb.co.com/Jjpbf4NY/b.jpg",
@@ -89,7 +89,7 @@ function Inner({ mode }: { mode: "login" | "register" }) {
         {/* ===== Showcase panel ===== */}
         <section className="hero-dark animate__animated animate__fadeInLeft relative hidden overflow-hidden rounded-[2.5rem] border border-emerald-300/20 shadow-[0_40px_90px_rgba(0,0,0,.45)] lg:block">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={SHOWCASE[0]} alt="Premium Qurbani cow" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={SHOWCASE[0]} alt="Premium Qurbani cow" className="absolute inset-0 h-full min-h-full w-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#04120b] via-[#04120b]/55 to-[#04120b]/10" />
           <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/60 to-transparent" />
           <div className="relative flex h-full flex-col justify-between p-9 text-white">
@@ -141,7 +141,7 @@ function Inner({ mode }: { mode: "login" | "register" }) {
             {/* Mobile banner */}
             <div className="hero-dark relative mb-6 overflow-hidden rounded-3xl lg:hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={SHOWCASE[0]} alt="Premium Qurbani cow" className="h-36 w-full object-cover" />
+              <img src={SHOWCASE[0]} alt="Premium Qurbani cow" className="h-36 w-full object-cover object-center" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#04120b]/90 to-transparent" />
               <p className="absolute bottom-3 left-4 right-4 text-lg font-black text-white">Your Qurbani, <span className="qh-grad">booked premium</span></p>
             </div>
