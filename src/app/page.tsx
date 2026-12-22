@@ -147,7 +147,7 @@ export default function Home(){
             ["Boer Goat","Imported meat breed","https://i.ibb.co.com/d4HcC86P/goat7.webp"],
             ["Deshi Cow","Local & trusted","https://i.ibb.co.com/7dXhMVFm/cow1.webp"],
             ["River Buffalo","Maximum weight","https://i.ibb.co.com/Jjpbf4NY/b.jpg"]].map(([b,d,img])=>
-            <Link key={b} href={`/animals?search=${encodeURIComponent(b.split(" ")[0])}`} className="group relative h-36 overflow-hidden rounded-3xl border border-white/12">
+            <Link key={b} href={`/animals?search=${encodeURIComponent(b.split(" ")[0])}`} className="hero-dark group relative h-36 overflow-hidden rounded-3xl border border-white/12">
               <img src={img} alt={b} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110"/>
               <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"/>
               <span className="absolute bottom-3 left-4 right-3"><span className="block font-black text-white">{b}</span><span className="text-xs text-white/70">{d}</span></span>
@@ -160,7 +160,7 @@ export default function Home(){
 
   {/* ================= HOW IT WORKS ================= */}
   <section className="mx-auto max-w-7xl px-4 py-20">
-    <div className="relative overflow-hidden rounded-[2.5rem] border border-amber-300/25 bg-[radial-gradient(50rem_20rem_at_80%_0%,rgba(245,158,11,.25),transparent_60%),linear-gradient(130deg,#0a2a1a,#07130d_55%,#123524)] p-8 text-white md:p-14">
+    <div className="hero-dark relative overflow-hidden rounded-[2.5rem] border border-amber-300/25 bg-[radial-gradient(50rem_20rem_at_80%_0%,rgba(245,158,11,.25),transparent_60%),linear-gradient(130deg,#0a2a1a,#07130d_55%,#123524)] p-8 text-white md:p-14">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div><p className="qh-eyebrow"><CalendarCheck size={14}/> Simple Process</p>
         <h2 className="qh-title mt-4">How QurbaniHat <span className="qh-grad">Works</span></h2></div>

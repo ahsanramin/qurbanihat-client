@@ -43,7 +43,7 @@ export function AnimalDetails({ id }: { id: number }) {
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.25fr_1fr]">
         {/* Gallery + info */}
         <div className="animate__animated animate__fadeInLeft">
-          <div className="group relative overflow-hidden rounded-[2.5rem] border border-amber-300/25 shadow-[0_35px_80px_rgba(0,0,0,.4)]">
+          <div className="hero-dark group relative overflow-hidden rounded-[2.5rem] border border-amber-300/25 shadow-[0_35px_80px_rgba(0,0,0,.4)]">
             <img src={animal.image} alt={animal.name} className="h-[420px] w-full object-cover transition duration-700 group-hover:scale-105 sm:h-[540px]"/>
             <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"/>
             <span className="absolute left-5 top-5 rounded-full bg-black/60 px-4 py-1.5 text-sm font-bold text-white backdrop-blur">{animal.category}</span>

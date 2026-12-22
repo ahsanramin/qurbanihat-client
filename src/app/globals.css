@@ -31,13 +31,43 @@ html[data-theme="light"] .border-white\/15 { border-color:rgba(6,78,59,.2); }
 html[data-theme="light"] header.bg-\[\#07130d\]\/85 { background:rgba(250,252,247,.88); }
 html[data-theme="light"] .hover\:text-amber-300:hover { color:#96690a; }
 
-/* Hero stays a premium dark banner in both themes */
+/* Remaining white text on light surfaces must go dark (testimonials etc.) */
+html[data-theme="light"] .text-white { color:#10231a; }
+html[data-theme="light"] .text-white\/85 { color:rgba(16,35,26,.88); }
+html[data-theme="light"] .text-white\/90 { color:rgba(16,35,26,.92); }
+html[data-theme="light"] .text-amber-200 { color:#96690a; }
+html[data-theme="light"] .border-white\/12 { border-color:rgba(6,78,59,.16); }
+html[data-theme="light"] .border-white\/25 { border-color:rgba(6,78,59,.25); }
+html[data-theme="light"] .border-white\/30 { border-color:rgba(6,78,59,.3); }
+
+/* Dark panels stay premium dark in both themes: restore every light
+   override inside .hero-dark so text stays white on the dark surface. */
 html[data-theme="light"] .hero-dark { color:#f3f7f2; }
 html[data-theme="light"] .hero-dark .glass { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.16); box-shadow:none; color:#f3f7f2; }
 html[data-theme="light"] .hero-dark .gold { color:#e9c46a; }
-html[data-theme="light"] .hero-dark .text-white\/65 { color:rgba(255,255,255,.7); }
-html[data-theme="light"] .hero-dark .text-white\/75 { color:rgba(255,255,255,.8); }
+html[data-theme="light"] .hero-dark .qh-eyebrow { color:#e9c46a; }
+html[data-theme="light"] .hero-dark .text-white { color:#ffffff; }
+html[data-theme="light"] .hero-dark .text-white\/40 { color:rgba(255,255,255,.45); }
+html[data-theme="light"] .hero-dark .text-white\/50 { color:rgba(255,255,255,.55); }
+html[data-theme="light"] .hero-dark .text-white\/55 { color:rgba(255,255,255,.6); }
+html[data-theme="light"] .hero-dark .text-white\/60 { color:rgba(255,255,255,.66); }
+html[data-theme="light"] .hero-dark .text-white\/65 { color:rgba(255,255,255,.72); }
+html[data-theme="light"] .hero-dark .text-white\/70 { color:rgba(255,255,255,.76); }
+html[data-theme="light"] .hero-dark .text-white\/75 { color:rgba(255,255,255,.82); }
+html[data-theme="light"] .hero-dark .text-white\/80 { color:rgba(255,255,255,.86); }
+html[data-theme="light"] .hero-dark .text-white\/85 { color:rgba(255,255,255,.9); }
+html[data-theme="light"] .hero-dark .text-white\/90 { color:rgba(255,255,255,.94); }
 html[data-theme="light"] .hero-dark .text-amber-200 { color:#fde68a; }
+html[data-theme="light"] .hero-dark .text-amber-300 { color:#fcd34d; }
+html[data-theme="light"] .hero-dark .text-emerald-400 { color:#34d399; }
+html[data-theme="light"] .hero-dark .bg-white\/5 { background:rgba(255,255,255,.05); }
+html[data-theme="light"] .hero-dark .bg-white\/10 { background:rgba(255,255,255,.1); }
+html[data-theme="light"] .hero-dark .border-white\/10 { border-color:rgba(255,255,255,.12); }
+html[data-theme="light"] .hero-dark .border-white\/12 { border-color:rgba(255,255,255,.14); }
+html[data-theme="light"] .hero-dark .border-white\/15 { border-color:rgba(255,255,255,.16); }
+html[data-theme="light"] .hero-dark .border-white\/25 { border-color:rgba(255,255,255,.28); }
+html[data-theme="light"] .hero-dark .border-white\/30 { border-color:rgba(255,255,255,.32); }
+html[data-theme="light"] .hero-dark .hover\:text-amber-300:hover { color:#fcd34d; }
 
 @media (prefers-reduced-motion: reduce) {
   body, .glass { transition:none; }

@@ -119,7 +119,7 @@ export function Footer() {
 }
 export function AnimalCard({ animal }: { animal: Animal }) {
   return <article className="qh-card group animate__animated animate__fadeInUp">
-    <div className="relative h-60 overflow-hidden"><img src={animal.image} alt={animal.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-110"/>
+    <div className="hero-dark relative h-60 overflow-hidden"><img src={animal.image} alt={animal.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-110"/>
       <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"/>
       <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-white backdrop-blur">{animal.category}</span>
       <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-emerald-500/90 px-2.5 py-1 text-xs font-black text-white"><ShieldCheck size={13}/> Verified</span>

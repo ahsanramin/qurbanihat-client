@@ -21,7 +21,7 @@ export function ExtraSections(){return <>
       ["Goat","Small Animal","from ৳18,000","https://i.ibb.co.com/spzq6K1F/goat1.jpg","5 listings"],
       ["Sheep","Small Animal","from ৳20,000","https://i.ibb.co.com/jkg0rgD0/sheep1.webp","3 listings"],
       ["Buffalo","Large Animal","from ৳2,00,000","https://i.ibb.co.com/Jjpbf4NY/b.jpg","2 listings"]].map(([t,c,p,img,n])=>(
-      <Link key={t} href={`/animals?type=${t}`} className="group relative h-80 overflow-hidden rounded-[1.75rem] border border-white/12 shadow-[0_24px_55px_rgba(0,0,0,.3)]">
+      <Link key={t} href={`/animals?type=${t}`} className="hero-dark group relative h-80 overflow-hidden rounded-[1.75rem] border border-white/12 shadow-[0_24px_55px_rgba(0,0,0,.3)]">
         <img src={img} alt={t} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"/>
         <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"/>
         <span className="absolute right-4 top-4 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-amber-200 backdrop-blur">{n}</span>
@@ -62,7 +62,7 @@ export function ExtraSections(){return <>
       <div key={t} className="qh-card p-8"><span className="qh-icon"><Icon size={26}/></span>
         <h3 className="mt-6 text-2xl font-black">{t}</h3><p className="mt-3 leading-relaxed text-white/65">{d}</p></div>))}
   </div>
-  <div className="relative mt-8 overflow-hidden rounded-[2rem] border border-amber-300/25 bg-[radial-gradient(40rem_16rem_at_85%_0%,rgba(245,158,11,.22),transparent_60%),linear-gradient(130deg,#0a2a1a,#07130d)] p-8 text-white md:p-10">
+  <div className="hero-dark relative mt-8 overflow-hidden rounded-[2rem] border border-amber-300/25 bg-[radial-gradient(40rem_16rem_at_85%_0%,rgba(245,158,11,.22),transparent_60%),linear-gradient(130deg,#0a2a1a,#07130d)] p-8 text-white md:p-10">
     <p className="text-sm font-black uppercase tracking-[.25em] text-amber-300">Our Impact in Numbers</p>
     <div className="mt-8 grid grid-cols-2 gap-8 text-center lg:grid-cols-4">
       {[["15+","Animals Listed"],["11","Districts Covered"],["4","Animal Types"],["100%","Price Transparency"]].map(([n,l])=>(
@@ -157,7 +157,7 @@ export function ExtraSections(){return <>
 
 {/* CTA + Contact */}
 <section className="mx-auto max-w-7xl px-4 pb-20">
-  <div className="relative overflow-hidden rounded-[2.5rem] border border-amber-300/30">
+  <div className="hero-dark relative overflow-hidden rounded-[2.5rem] border border-amber-300/30">
     <img src="https://i.ibb.co.com/39B90hp9/10-1.jpg" alt="" className="absolute inset-0 h-full w-full object-cover"/>
     <div className="absolute inset-0 bg-gradient-to-r from-[#04120c]/95 via-[#07130d]/85 to-emerald-900/40"/>
     <div className="relative p-10 text-white md:p-16">

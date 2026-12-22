@@ -84,7 +84,7 @@ export function BlogList() {
     <div className="grid gap-6 md:grid-cols-3">
       {articles.map(([t, d], i) => (
         <article key={t} className="qh-card group flex flex-col">
-          <div className="relative h-52 overflow-hidden bg-gradient-to-br from-emerald-900 to-amber-900">
+          <div className="hero-dark relative h-52 overflow-hidden bg-gradient-to-br from-emerald-900 to-amber-900">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={articleMeta[i].img} alt={t} className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-110" loading="lazy" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
