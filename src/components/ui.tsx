@@ -118,15 +118,17 @@ export function Footer() {
   </footer>;
 }
 export function AnimalCard({ animal }: { animal: Animal }) {
-  return <article className="glass group overflow-hidden rounded-3xl animate__animated animate__fadeInUp">
-    <div className="relative h-56 overflow-hidden"><img src={animal.image} alt={animal.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-110"/>
-      <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs text-white">{animal.category}</span>
-      <span className="absolute bottom-3 right-3 rounded-full bg-amber-400 px-3 py-1 font-bold text-emerald-950">{taka(animal.price)}</span></div>
-    <div className="space-y-2 p-5">
-      <h3 className="text-lg font-bold">{animal.name}</h3>
-      <p className="text-sm text-white/65">{animal.breed} · {animal.type} · {animal.age}</p>
-      <p className="flex items-center gap-4 text-sm text-white/70"><span className="flex items-center gap-1"><MapPin size={15}/>{animal.location}</span><span className="flex items-center gap-1"><Scale size={15}/>{animal.weight}</span></p>
-      <Link href={`/animals/${animal.id}`} className="btn mt-2 w-full bg-gradient-to-r from-emerald-500 to-emerald-400 text-emerald-950">View Details</Link>
+  return <article className="qh-card group animate__animated animate__fadeInUp">
+    <div className="relative h-60 overflow-hidden"><img src={animal.image} alt={animal.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-110"/>
+      <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"/>
+      <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-white backdrop-blur">{animal.category}</span>
+      <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-emerald-500/90 px-2.5 py-1 text-xs font-black text-white"><ShieldCheck size={13}/> Verified</span>
+      <span className="absolute bottom-3 left-3 rounded-full bg-amber-400 px-3.5 py-1.5 font-black text-emerald-950 shadow-lg">{taka(animal.price)}</span></div>
+    <div className="space-y-2.5 p-5">
+      <h3 className="text-xl font-black">{animal.name}</h3>
+      <p className="text-sm font-semibold text-white/65">{animal.breed} · {animal.type} · {animal.age}</p>
+      <p className="flex items-center gap-4 text-sm text-white/70"><span className="flex items-center gap-1"><MapPin size={15} className="text-amber-300"/>{animal.location}</span><span className="flex items-center gap-1"><Scale size={15} className="text-amber-300"/>{animal.weight}</span></p>
+      <Link href={`/animals/${animal.id}`} className="btn mt-2 w-full bg-gradient-to-r from-emerald-500 to-amber-400 py-3 font-black text-emerald-950">View Details</Link>
     </div>
   </article>;
 }

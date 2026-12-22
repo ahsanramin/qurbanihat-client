@@ -42,3 +42,25 @@ html[data-theme="light"] .hero-dark .text-amber-200 { color:#fde68a; }
 @media (prefers-reduced-motion: reduce) {
   body, .glass { transition:none; }
 }
+
+/* ===== QurbaniHat SaaS homepage ===== */
+.qh-eyebrow{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(233,196,106,.45);background:linear-gradient(90deg,rgba(16,185,129,.18),rgba(245,158,11,.14));color:#e9c46a;border-radius:999px;padding:.35rem .9rem;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+html[data-theme="light"] .qh-eyebrow{color:#96690a}
+.qh-title{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.qh-grad{background:linear-gradient(92deg,#34d399,#e9c46a 55%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qh-card{position:relative;border-radius:1.75rem;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));box-shadow:0 24px 60px rgba(0,0,0,.28);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;overflow:hidden}
+.qh-card:hover{transform:translateY(-6px);border-color:rgba(233,196,106,.55);box-shadow:0 32px 70px rgba(0,0,0,.38),0 0 0 1px rgba(233,196,106,.15)}
+html[data-theme="light"] .qh-card{background:linear-gradient(160deg,#ffffff,#f2f7ec);border-color:rgba(6,78,59,.14);box-shadow:0 20px 45px rgba(6,78,59,.10)}
+.qh-icon{display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:1.1rem;background:linear-gradient(135deg,#10b981,#f59e0b);color:#06231a;box-shadow:0 12px 28px rgba(16,185,129,.35)}
+.qh-band{position:relative;background:radial-gradient(60rem 22rem at 15% 0%,rgba(16,185,129,.16),transparent 60%),radial-gradient(50rem 20rem at 90% 100%,rgba(245,158,11,.13),transparent 60%)}
+html[data-theme="light"] .qh-band{background:radial-gradient(60rem 22rem at 15% 0%,rgba(16,185,129,.14),transparent 60%),radial-gradient(50rem 20rem at 90% 100%,rgba(245,158,11,.16),transparent 60%),rgba(6,78,59,.04)}
+.qh-num{font-size:3.2rem;font-weight:900;line-height:1;background:linear-gradient(180deg,rgba(233,196,106,.9),rgba(233,196,106,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+.qh-chip{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);padding:.4rem .85rem;font-size:.82rem;font-weight:700;transition:.25s}
+.qh-chip:hover{border-color:rgba(233,196,106,.7);color:#e9c46a;transform:translateY(-2px)}
+html[data-theme="light"] .qh-chip{border-color:rgba(6,78,59,.25)}
+.qh-float{animation:qhFloat 6s ease-in-out infinite}
+.qh-float2{animation:qhFloat 7.5s ease-in-out infinite reverse}
+@keyframes qhFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.qh-marquee{display:flex;gap:2.5rem;width:max-content;animation:qhScroll 28s linear infinite}
+@keyframes qhScroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.qh-float,.qh-float2,.qh-marquee{animation:none}.qh-card{transition:none}}
