@@ -1,7 +1,44 @@
 @import "tailwindcss";
 @source "../../src";
-body { background:#07130d; color:#f3f7f2; font-family: Inter, system-ui, sans-serif; }
-.glass { background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); backdrop-filter: blur(14px); }
+body { background:#07130d; color:#f3f7f2; font-family: Inter, system-ui, sans-serif; transition: background-color .35s ease, color .35s ease; }
+.glass { background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); backdrop-filter: blur(14px); transition: background-color .35s ease, border-color .35s ease; }
 .gold { color:#e9c46a; }
 .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-semibold transition hover:scale-[1.03]; }
 .input { @apply w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 outline-none focus:border-emerald-400; }
+
+/* ---------- Light theme ---------- */
+html[data-theme="light"] body { background:#f4f7f0; color:#10231a; }
+html[data-theme="light"] .glass { background:rgba(255,255,255,.78); border-color:rgba(6,78,59,.14); box-shadow:0 10px 30px rgba(6,78,59,.08); }
+html[data-theme="light"] .gold { color:#96690a; }
+html[data-theme="light"] .input { border-color:rgba(6,78,59,.22); background:#ffffff; color:#10231a; }
+html[data-theme="light"] .input::placeholder { color:rgba(16,35,26,.45); }
+html[data-theme="light"] .text-white\/40 { color:rgba(16,35,26,.45); }
+html[data-theme="light"] .text-white\/50 { color:rgba(16,35,26,.55); }
+html[data-theme="light"] .text-white\/55 { color:rgba(16,35,26,.6); }
+html[data-theme="light"] .text-white\/60 { color:rgba(16,35,26,.64); }
+html[data-theme="light"] .text-white\/65 { color:rgba(16,35,26,.7); }
+html[data-theme="light"] .text-white\/70 { color:rgba(16,35,26,.74); }
+html[data-theme="light"] .text-white\/75 { color:rgba(16,35,26,.78); }
+html[data-theme="light"] .text-white\/80 { color:rgba(16,35,26,.82); }
+html[data-theme="light"] .text-amber-300 { color:#96690a; }
+html[data-theme="light"] .text-emerald-400 { color:#047857; }
+html[data-theme="light"] .bg-white\/5 { background:rgba(6,78,59,.05); }
+html[data-theme="light"] .bg-white\/10 { background:rgba(6,78,59,.09); }
+html[data-theme="light"] .bg-white\/\[\.03\] { background:rgba(6,78,59,.045); }
+html[data-theme="light"] .bg-black\/30 { background:#e9f0e2; }
+html[data-theme="light"] .border-white\/10 { border-color:rgba(6,78,59,.14); }
+html[data-theme="light"] .border-white\/15 { border-color:rgba(6,78,59,.2); }
+html[data-theme="light"] header.bg-\[\#07130d\]\/85 { background:rgba(250,252,247,.88); }
+html[data-theme="light"] .hover\:text-amber-300:hover { color:#96690a; }
+
+/* Hero stays a premium dark banner in both themes */
+html[data-theme="light"] .hero-dark { color:#f3f7f2; }
+html[data-theme="light"] .hero-dark .glass { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.16); box-shadow:none; color:#f3f7f2; }
+html[data-theme="light"] .hero-dark .gold { color:#e9c46a; }
+html[data-theme="light"] .hero-dark .text-white\/65 { color:rgba(255,255,255,.7); }
+html[data-theme="light"] .hero-dark .text-white\/75 { color:rgba(255,255,255,.8); }
+html[data-theme="light"] .hero-dark .text-amber-200 { color:#fde68a; }
+
+@media (prefers-reduced-motion: reduce) {
+  body, .glass { transition:none; }
+}

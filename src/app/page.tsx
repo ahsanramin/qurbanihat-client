@@ -9,7 +9,7 @@ export default function Home(){
   const [animals,setAnimals]=useState<Animal[]|null>(null);
   useEffect(()=>{fetchAnimals().then(setAnimals)},[]);
   return <>
-  <section className="relative overflow-hidden">
+  <section className="hero-dark relative overflow-hidden">
     <img src="https://i.ibb.co.com/7dXhMVFm/cow1.webp" alt="Qurbani cow" className="absolute inset-0 h-full w-full object-cover opacity-35"/>
     <div className="absolute inset-0 bg-gradient-to-r from-[#07130d] via-[#07130d]/80 to-transparent"/>
     <div className="relative mx-auto max-w-7xl px-4 py-24 md:py-36">

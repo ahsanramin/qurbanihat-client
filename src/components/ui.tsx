@@ -1,12 +1,26 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Beef, Facebook, Github, Instagram, Linkedin, LogOut, MapPin, Menu, Scale, X } from "lucide-react";
-import { useState } from "react";
+import { Beef, Facebook, Github, Instagram, Linkedin, LogOut, MapPin, Menu, Moon, Scale, Sun, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { signOut, useSession } from "@/lib/auth-client";
 import { taka, type Animal } from "@/lib/animals";
 
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  useEffect(() => { setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark"); }, []);
+  const toggle = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    document.documentElement.style.colorScheme = next;
+    try { localStorage.setItem("qurbanihat-theme", next); } catch {}
+  };
+  return <button type="button" onClick={toggle} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Light theme" : "Dark theme"} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-amber-300/40 bg-gradient-to-br from-emerald-500/25 to-amber-400/25 text-amber-300 shadow-[0_0_18px_rgba(233,196,106,.25)] transition hover:scale-105">
+    {theme === "dark" ? <Sun size={18}/> : <Moon size={18} className="text-emerald-800"/>}
+  </button>;
+}
 export function Navbar() {
   const { data: session } = useSession();
   const router = useRouter();
@@ -18,6 +32,7 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2 text-xl font-black"><span className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-emerald-400 to-amber-400 text-emerald-950"><Beef/></span>Qurbani<span className="gold">Hat</span></Link>
         <div className="hidden items-center gap-6 md:flex">{links.map(([l,h])=><Link key={h} className="hover:text-amber-300" href={h}>{l}</Link>)}</div>
         <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle/>
           {session?.user ? <>
             <Link href="/my-profile" className="flex items-center gap-2">
               {session.user.image ? <img src={session.user.image} alt="" className="h-9 w-9 rounded-full object-cover"/> : <span className="grid h-9 w-9 place-items-center rounded-full bg-emerald-500 font-bold">{session.user.name?.[0]}</span>}
@@ -26,7 +41,7 @@ export function Navbar() {
             <button className="btn bg-white/10" onClick={async()=>{await signOut(); toast.success("Logged out"); router.push("/");}}><LogOut size={16}/>Logout</button>
           </> : <><Link className="btn bg-white/10" href="/login">Login</Link><Link className="btn bg-gradient-to-r from-emerald-400 to-amber-400 text-emerald-950" href="/register">Register</Link></>}
         </div>
-        <button className="md:hidden" onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X/>:<Menu/>}</button>
+        <div className="flex items-center gap-2 md:hidden"><ThemeToggle/><button onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X/>:<Menu/>}</button></div>
       </nav>
       {open && <div className="space-y-3 px-4 pb-4 md:hidden">
         {links.map(([l,h])=><Link key={h} className="block" href={h} onClick={()=>setOpen(false)}>{l}</Link>)}
@@ -52,7 +67,7 @@ export function Footer() {
 export function AnimalCard({ animal }: { animal: Animal }) {
   return <article className="glass group overflow-hidden rounded-3xl animate__animated animate__fadeInUp">
     <div className="relative h-56 overflow-hidden"><img src={animal.image} alt={animal.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-110"/>
-      <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs">{animal.category}</span>
+      <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs text-white">{animal.category}</span>
       <span className="absolute bottom-3 right-3 rounded-full bg-amber-400 px-3 py-1 font-bold text-emerald-950">{taka(animal.price)}</span></div>
     <div className="space-y-2 p-5">
       <h3 className="text-lg font-bold">{animal.name}</h3>
