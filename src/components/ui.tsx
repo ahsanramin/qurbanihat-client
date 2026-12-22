@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Beef, Facebook, Github, Instagram, Linkedin, LogOut, MapPin, Menu, Moon, Scale, Sun, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Beef, Facebook, Github, Instagram, Linkedin, LogOut, Mail, MapPin, Menu, Moon, Phone, Scale, ShieldCheck, Sparkles, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { signOut, useSession } from "@/lib/auth-client";
@@ -24,43 +24,96 @@ export function ThemeToggle() {
 export function Navbar() {
   const { data: session } = useSession();
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const links = [["Home","/"],["All Animals","/animals"],["About","/about"],["Blog","/blog"],["Contact","/contact"],["My Profile","/my-profile"]];
+  const isActive = (h: string) => h === "/" ? pathname === "/" : pathname.startsWith(h);
+  const logout = async () => { await signOut(); toast.success("Logged out"); setOpen(false); router.push("/"); };
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07130d]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07130d]/85 shadow-[0_10px_40px_rgba(0,0,0,.35)] backdrop-blur-xl">
+      <div className="bg-gradient-to-r from-emerald-600 via-emerald-500 to-amber-500 text-emerald-950">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-xs font-semibold">
+          <span className="inline-flex items-center gap-1.5"><Sparkles size={13}/> Eid-ul-Adha 2027 booking open — healthy animals, honest prices</span>
+          <span className="hidden items-center gap-4 sm:flex"><a href="tel:+8801791709212" className="inline-flex items-center gap-1 hover:underline"><Phone size={13}/>+880 1791-709212</a><a href="mailto:ahsanramin25@gmail.com" className="hidden items-center gap-1 hover:underline md:inline-flex"><Mail size={13}/>ahsanramin25@gmail.com</a></span>
+        </div>
+      </div>
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 text-xl font-black"><span className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-emerald-400 to-amber-400 text-emerald-950"><Beef/></span>Qurbani<span className="gold">Hat</span></Link>
-        <div className="hidden items-center gap-6 md:flex">{links.map(([l,h])=><Link key={h} className="hover:text-amber-300" href={h}>{l}</Link>)}</div>
-        <div className="hidden items-center gap-2 md:flex">
+        <Link href="/" className="group flex shrink-0 items-center gap-2.5">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-amber-400 text-emerald-950 shadow-[0_0_22px_rgba(52,211,153,.45)] ring-2 ring-amber-300/50 transition group-hover:scale-105"><Beef/></span>
+          <span className="leading-none"><span className="block text-xl font-black tracking-tight">Qurbani<span className="gold">Hat</span></span><span className="mt-1 block text-[10px] font-semibold uppercase tracking-[.22em] text-white/55">Livestock Booking</span></span>
+        </Link>
+        <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1.5 lg:flex">
+          {links.map(([l,h])=><Link key={h} href={h} className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${isActive(h) ? "bg-gradient-to-r from-emerald-500 to-amber-400 text-emerald-950 shadow-[0_4px_16px_rgba(233,196,106,.35)]" : "text-white/75 hover:bg-white/10 hover:text-amber-300"}`}>{l}</Link>)}
+        </div>
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <ThemeToggle/>
           {session?.user ? <>
-            <Link href="/my-profile" className="flex items-center gap-2">
-              {session.user.image ? <img src={session.user.image} alt="" className="h-9 w-9 rounded-full object-cover"/> : <span className="grid h-9 w-9 place-items-center rounded-full bg-emerald-500 font-bold">{session.user.name?.[0]}</span>}
-              <span className="max-w-28 truncate">{session.user.name}</span>
+            <Link href="/my-profile" className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1 pl-1 pr-3 transition hover:border-amber-300/50">
+              {session.user.image ? <img src={session.user.image} alt="" className="h-8 w-8 rounded-full object-cover ring-2 ring-amber-300/60"/> : <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-amber-400 font-black text-emerald-950">{session.user.name?.[0]}</span>}
+              <span className="max-w-28 truncate text-sm font-semibold">{session.user.name}</span>
             </Link>
-            <button className="btn bg-white/10" onClick={async()=>{await signOut(); toast.success("Logged out"); router.push("/");}}><LogOut size={16}/>Logout</button>
-          </> : <><Link className="btn bg-white/10" href="/login">Login</Link><Link className="btn bg-gradient-to-r from-emerald-400 to-amber-400 text-emerald-950" href="/register">Register</Link></>}
+            <button className="btn border border-white/15 bg-white/10 hover:border-red-300/50" onClick={logout}><LogOut size={16}/>Logout</button>
+          </> : <><Link className="btn border border-white/15 bg-white/10" href="/login">Login</Link><Link className="btn bg-gradient-to-r from-emerald-400 to-amber-400 text-emerald-950 shadow-[0_6px_20px_rgba(233,196,106,.35)]" href="/register">Register</Link></>}
         </div>
-        <div className="flex items-center gap-2 md:hidden"><ThemeToggle/><button onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X/>:<Menu/>}</button></div>
+        <div className="flex shrink-0 items-center gap-2 lg:hidden"><ThemeToggle/><button onClick={()=>setOpen(!open)} aria-label="Menu" className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/10">{open?<X size={19}/>:<Menu size={19}/>}</button></div>
       </nav>
-      {open && <div className="space-y-3 px-4 pb-4 md:hidden">
-        {links.map(([l,h])=><Link key={h} className="block" href={h} onClick={()=>setOpen(false)}>{l}</Link>)}
-        {session?.user ? <button onClick={async()=>{await signOut(); router.push("/");}}>Logout</button> : <div className="flex gap-2"><Link className="btn bg-white/10" href="/login">Login</Link><Link className="btn bg-amber-400 text-emerald-950" href="/register">Register</Link></div>}
+      <div className="h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"/>
+      {open && <div className="mx-auto max-w-7xl px-4 pb-5 lg:hidden">
+        <div className="glass space-y-1.5 rounded-3xl p-3">
+          {links.map(([l,h])=><Link key={h} href={h} onClick={()=>setOpen(false)} className={`block rounded-2xl px-4 py-2.5 font-semibold transition ${isActive(h) ? "bg-gradient-to-r from-emerald-500 to-amber-400 text-emerald-950" : "hover:bg-white/10"}`}>{l}</Link>)}
+          <div className="flex gap-2 pt-2">
+            {session?.user ? <button className="btn w-full border border-white/15 bg-white/10" onClick={logout}><LogOut size={16}/>Logout</button> : <><Link className="btn flex-1 border border-white/15 bg-white/10" href="/login" onClick={()=>setOpen(false)}>Login</Link><Link className="btn flex-1 bg-gradient-to-r from-emerald-400 to-amber-400 text-emerald-950" href="/register" onClick={()=>setOpen(false)}>Register</Link></>}
+          </div>
+        </div>
       </div>}
     </header>
   );
 }
 export function Footer() {
-  return <footer className="border-t border-white/10 bg-black/30">
-    <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3">
-      <div><h3 className="text-xl font-black">Qurbani<span className="gold">Hat</span></h3><p className="mt-2 text-white/70">Premium livestock booking platform for Qurbani in Bangladesh. Healthy animals, honest prices, easy booking.</p></div>
-      <div><h4 className="font-bold">Contact</h4><p className="mt-2 text-white/70">Netrokona, Bangladesh<br/>ahsanramin25@gmail.com<br/>+880 1791-709212</p></div>
-      <div><h4 className="font-bold">Follow</h4><div className="mt-3 flex gap-3">
-        <a href="https://github.com/ahsanramin" aria-label="GitHub"><Github/></a>
-        <a href="https://www.linkedin.com/in/ahsan-labib-ramin" aria-label="LinkedIn"><Linkedin/></a>
-        <a href="https://facebook.com/ahsanramin25" aria-label="Facebook"><Facebook/></a>
-        <a href="https://instagram.com/ahsanramin25" aria-label="Instagram"><Instagram/></a>
-      </div><div className="mt-4 flex flex-wrap gap-4 text-sm text-white/60"><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/blog">Blog</Link><Link href="/help">Help / Support</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div><p className="mt-4 text-sm text-white/50">Crafted by Ahsan Labib Ramin</p></div>
+  const explore = [["Home","/"],["All Animals","/animals"],["About","/about"],["Blog","/blog"],["My Profile","/my-profile"]];
+  const support = [["Contact","/contact"],["Help / Support","/help"],["Privacy Policy","/privacy"],["Terms of Service","/terms"]];
+  const socials = [["GitHub","https://github.com/ahsanramin",Github],["LinkedIn","https://www.linkedin.com/in/ahsan-labib-ramin",Linkedin],["Facebook","https://facebook.com/ahsanramin25",Facebook],["Instagram","https://instagram.com/ahsanramin25",Instagram]] as const;
+  return <footer className="relative overflow-hidden border-t border-white/10 bg-black/30">
+    <div className="h-px bg-gradient-to-r from-transparent via-amber-400/80 to-transparent"/>
+    <div className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[42rem] -translate-x-1/2 rounded-full bg-emerald-500/15 blur-3xl"/>
+    <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <Link href="/" className="flex items-center gap-2.5">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-amber-400 text-emerald-950 shadow-[0_0_22px_rgba(52,211,153,.4)] ring-2 ring-amber-300/50"><Beef/></span>
+          <span className="leading-none"><span className="block text-xl font-black tracking-tight">Qurbani<span className="gold">Hat</span></span><span className="mt-1 block text-[10px] font-semibold uppercase tracking-[.22em] text-white/55">Livestock Booking</span></span>
+        </Link>
+        <p className="mt-4 text-sm leading-relaxed text-white/70">Premium livestock booking platform for Qurbani in Bangladesh. Healthy animals, honest prices, easy booking.</p>
+        <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-amber-300"><ShieldCheck size={14}/> Health-checked animals</p>
+        <div className="mt-5 flex gap-2.5">
+          {socials.map(([label,href,Icon])=><a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/10 transition hover:-translate-y-0.5 hover:border-amber-300/60 hover:text-amber-300"><Icon size={17}/></a>)}
+        </div>
+      </div>
+      <div>
+        <h4 className="text-sm font-black uppercase tracking-[.18em]">Explore</h4>
+        <div className="mt-3 h-0.5 w-10 rounded-full bg-gradient-to-r from-emerald-400 to-amber-400"/>
+        <ul className="mt-4 space-y-2.5 text-sm text-white/70">{explore.map(([l,h])=><li key={h}><Link href={h} className="transition hover:text-amber-300">{l}</Link></li>)}</ul>
+      </div>
+      <div>
+        <h4 className="text-sm font-black uppercase tracking-[.18em]">Support</h4>
+        <div className="mt-3 h-0.5 w-10 rounded-full bg-gradient-to-r from-emerald-400 to-amber-400"/>
+        <ul className="mt-4 space-y-2.5 text-sm text-white/70">{support.map(([l,h])=><li key={h}><Link href={h} className="transition hover:text-amber-300">{l}</Link></li>)}</ul>
+      </div>
+      <div>
+        <h4 className="text-sm font-black uppercase tracking-[.18em]">Contact</h4>
+        <div className="mt-3 h-0.5 w-10 rounded-full bg-gradient-to-r from-emerald-400 to-amber-400"/>
+        <ul className="mt-4 space-y-3 text-sm text-white/70">
+          <li className="flex items-center gap-2.5"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-amber-300"><MapPin size={15}/></span>Netrokona, Bangladesh</li>
+          <li><a href="mailto:ahsanramin25@gmail.com" className="flex items-center gap-2.5 transition hover:text-amber-300"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-amber-300"><Mail size={15}/></span>ahsanramin25@gmail.com</a></li>
+          <li><a href="tel:+8801791709212" className="flex items-center gap-2.5 transition hover:text-amber-300"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-amber-300"><Phone size={15}/></span>+880 1791-709212</a></li>
+        </ul>
+        <Link href="/animals" className="btn mt-5 bg-gradient-to-r from-emerald-400 to-amber-400 text-emerald-950 shadow-[0_6px_20px_rgba(233,196,106,.3)]">Browse Animals</Link>
+      </div>
+    </div>
+    <div className="relative border-t border-white/10">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-sm text-white/55">
+        <p>© {new Date().getFullYear()} QurbaniHat. All rights reserved.</p>
+        <p>Crafted by <span className="gold font-bold">Ahsan Labib Ramin</span></p>
+      </div>
     </div>
   </footer>;
 }
