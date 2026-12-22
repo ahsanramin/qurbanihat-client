@@ -20,7 +20,10 @@ function Inner({ mode }: { mode: "login"|"register" }) {
     router.push(mode==="login" ? next : "/login"); router.refresh();
   }
   async function google(){
-    const result=await signIn.social({ provider:"google", callbackURL: next });
+    // Absolute callback on the client origin so Google returns to the client
+    // home page (via the /api/auth proxy), never to the server domain.
+    const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/";
+    const result=await signIn.social({ provider:"google", callbackURL: `${window.location.origin}${safeNext}`, errorCallbackURL: `${window.location.origin}/login` });
     if (result?.error) toast.error(result.error.message || "Google login is not configured yet");
   }
   return <div className="mx-auto max-w-md px-4 py-16">
